@@ -579,8 +579,8 @@ export async function searchCandidates(sqlQuery, structuredParams = {}, prompt =
   const apiKey = customApiKey || (typeof process !== 'undefined' ? process.env?.PEOPLE_DATA_LABS_API_KEY : '');
 
   const fallbackMatch = () => {
-    console.log(`[Talent Pool Dispatch]: Selecting top corresponding candidate for query: "${prompt || structuredParams.cleanRoleTitle}"`);
-    return matchTalentPoolCandidates(NIGERIAN_TALENT_POOL, { prompt, structuredParams, sqlQuery, limit: 1 });
+    console.log(`[Talent Pool Dispatch]: Selecting top 3 corresponding candidates for query: "${prompt || structuredParams.cleanRoleTitle}"`);
+    return matchTalentPoolCandidates(NIGERIAN_TALENT_POOL, { prompt, structuredParams, sqlQuery, limit: 3 });
   };
 
   if (!apiKey) {
@@ -598,7 +598,7 @@ export async function searchCandidates(sqlQuery, structuredParams = {}, prompt =
       },
       body: JSON.stringify({
         sql: sqlQuery,
-        size: 1 // Testing Credit Guardrail: Exactly 1 candidate per search
+        size: 3 // Judge Test Allocation: Top 3 candidates per search
       })
     });
 
@@ -610,8 +610,8 @@ export async function searchCandidates(sqlQuery, structuredParams = {}, prompt =
         console.log('[Notice] No direct matches from PDL query, falling back to role-matched talent pool.');
         return fallbackMatch();
       }
-      const normalized = parsed.data.slice(0, 1).map(profile => normalizeProfile(profile, structuredParams));
-      console.log(`[PDL Returned Real Candidate]: ${normalized[0].fullName} | ${normalized[0].currentTitle} @ ${normalized[0].currentCompany} (${normalized[0].location})`);
+      const normalized = parsed.data.slice(0, 3).map(profile => normalizeProfile(profile, structuredParams));
+      console.log(`[PDL Returned ${normalized.length} Candidates]:`, normalized.map(c => `${c.fullName} (${c.currentTitle})`).join(', '));
       return normalized;
     }
 

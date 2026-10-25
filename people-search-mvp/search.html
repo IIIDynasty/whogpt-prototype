@@ -1225,6 +1225,223 @@
       font-size: 0.88rem;
       margin: 0;
     }
+
+    /* ── Judge Evaluation Strip ── */
+    .judge-eval-strip {
+      background: linear-gradient(90deg, rgba(87, 118, 248, 0.08) 0%, rgba(192, 132, 252, 0.12) 50%, rgba(45, 212, 191, 0.08) 100%);
+      border-bottom: 1px solid rgba(192, 132, 252, 0.22);
+      padding: 0.65rem 2rem;
+      position: sticky;
+      top: 61px;
+      z-index: 150;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .judge-strip-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .judge-strip-left {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .judge-shield-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(192, 132, 252, 0.18);
+      border: 1px solid rgba(192, 132, 252, 0.4);
+      color: #E9D5FF;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.25rem 0.65rem;
+      border-radius: 9999px;
+    }
+    .judge-strip-text {
+      color: #E4E4E7;
+      font-size: 0.84rem;
+      line-height: 1.4;
+    }
+    .judge-strip-text strong {
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+    .judge-quota-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(0, 0, 0, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      padding: 0.3rem 0.85rem;
+      border-radius: 9999px;
+      font-size: 0.82rem;
+      color: #F4F4F5;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      user-select: none;
+    }
+    .judge-quota-pill:hover {
+      border-color: rgba(192, 132, 252, 0.5);
+      background: rgba(192, 132, 252, 0.1);
+    }
+    .judge-quota-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #2DD4BF;
+      box-shadow: 0 0 8px rgba(45, 212, 191, 0.8);
+      flex-shrink: 0;
+    }
+    .judge-quota-dot.warning {
+      background: #FBBF24;
+      box-shadow: 0 0 8px rgba(251, 191, 36, 0.8);
+    }
+    .judge-quota-dot.danger {
+      background: #F87171;
+      box-shadow: 0 0 8px rgba(248, 113, 113, 0.8);
+    }
+
+    /* ── Bottom Notice ── */
+    .judge-bottom-notice {
+      margin: 2.5rem auto 1rem;
+      max-width: 900px;
+      background: rgba(24, 24, 27, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      color: #A1A1AA;
+      font-size: 0.84rem;
+      line-height: 1.5;
+    }
+    .judge-bottom-notice strong {
+      color: #F4F4F5;
+    }
+
+    /* ── Limit Modal ── */
+    .judge-limit-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.82);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      animation: fadeInModal 0.25s ease-out;
+    }
+    @keyframes fadeInModal {
+      from { opacity: 0; transform: scale(0.97); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .judge-limit-modal-box {
+      background: #121217;
+      border: 1px solid rgba(192, 132, 252, 0.35);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 35px rgba(192, 132, 252, 0.15);
+      border-radius: 18px;
+      max-width: 480px;
+      width: 100%;
+      padding: 2.25rem 2rem;
+      text-align: center;
+    }
+    .judge-modal-icon {
+      font-size: 2.5rem;
+      margin-bottom: 0.75rem;
+    }
+    .judge-modal-title {
+      color: #FFFFFF;
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin: 0 0 0.65rem;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .judge-modal-desc {
+      color: #A1A1AA;
+      font-size: 0.9rem;
+      line-height: 1.55;
+      margin: 0 0 1.5rem;
+    }
+    .judge-modal-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+      margin-bottom: 1.75rem;
+    }
+    .judge-stat-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 0.85rem;
+    }
+    .judge-stat-val {
+      display: block;
+      color: #C084FC;
+      font-size: 1.35rem;
+      font-weight: 700;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .judge-stat-label {
+      color: #71717A;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .judge-modal-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+    .judge-modal-btn {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.08);
+      color: #D4D4D8;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+    }
+
+    /* ── Search Page Footer Overrides ── */
+    .render-dark-theme .site-footer {
+      margin-top: auto;
+      background: #000000 !important;
+      border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
+      padding: 3.5rem 2rem 2rem !important;
+      position: relative;
+      z-index: 10;
+      width: 100%;
+    }
+    .render-dark-theme .site-footer .footer-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
   </style>
 </head>
 <body class="render-dark-theme">
@@ -1313,6 +1530,22 @@
       </div>
     </div>
 
+    <!-- ── Judge Evaluation Strip ── -->
+    <div class="judge-eval-strip" id="judgeEvalStrip">
+      <div class="judge-strip-inner">
+        <div class="judge-strip-left">
+          <span class="judge-shield-badge">⚖️ Judge Evaluation Access</span>
+          <span class="judge-strip-text">Exclusive reviewer preview • Returns <strong>top 3 profiles</strong> per query • Capped at <strong>5 test searches</strong> (15 total profiles).</span>
+        </div>
+        <div class="judge-strip-right">
+          <span class="judge-quota-pill" id="judgeQuotaPill" title="Click to view details or reset in test mode">
+            <span class="judge-quota-dot" id="judgeQuotaDot"></span>
+            <span id="judgeQuotaText"><strong id="judgeRemainingCount">5</strong> of 5 test searches remaining</span>
+          </span>
+        </div>
+      </div>
+    </div>
+
     <!-- ── Main Studio Area ── -->
     <main class="studio-main" id="studioMain">
 
@@ -1358,7 +1591,7 @@
           <div class="studio-results-title-group">
             <span class="live-dot-pulse"></span>
             <h3 class="studio-results-title" id="studioResultsTitle">Right-Fit Candidates Found</h3>
-            <span class="studio-credit-tag">Credit Guardrail: Top 3</span>
+            <span class="studio-credit-tag">Judge Evaluation: Top 3</span>
           </div>
           <div class="studio-meta-pills" id="studioMetaPills">
             <span class="studio-meta-pill" id="studioMetaIndustry">Multi-Industry</span>
@@ -1380,7 +1613,69 @@
         <p id="studioErrorMsg">Unable to fetch live profiles right now. Please try again.</p>
       </div>
 
+      <!-- Judge Reviewer Bottom Note -->
+      <div class="judge-bottom-notice" id="judgeBottomNotice">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="flex-shrink:0;">
+          <circle cx="12" cy="12" r="10" stroke="#C084FC" stroke-width="2"/>
+          <path d="M12 16v-4M12 8h.01" stroke="#C084FC" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span>
+          <strong>Grant Reviewer Notice:</strong> This preview environment is allocated for evaluation. Each query searches live and returns the top 3 verified profiles. A 5-search limit (15 candidate evaluations in total) applies to protect API credits during review. Need more evaluations? <a href="mailto:contact@whogpt.org" style="color:#C084FC; text-decoration:underline;">Request extended quota</a>.
+        </span>
+      </div>
+
     </main>
+
+    <!-- SECTION 6: FOOTER -->
+    <footer class="site-footer">
+      <div class="container footer-container">
+        <div class="footer-top">
+          <div class="footer-brand-col">
+            <a href="./index.html" class="brand-wordmark" aria-label="WhoGPT Home">
+              <img src="./whogpt-logo.png" alt="WhoGPT Logo" class="whogpt-logo-img" />
+              <span class="whogpt-logo-text">WhoGPT</span>
+            </a>
+            <p class="footer-tagline">
+              AI-powered talent sourcing with African talent market insights.
+            </p>
+          </div>
+
+          <div class="footer-links-col">
+            <h4 class="footer-heading">Platform</h4>
+            <ul class="footer-links-list">
+              <li><a href="./index.html#hero">Conversational Search</a></li>
+              <li><a href="./index.html#demo">Product Demo</a></li>
+              <li><a href="./index.html#insights">Market Reality</a></li>
+              <li><a href="./index.html#reactions">Recruiter Feedback</a></li>
+              <li><a href="./index.html#problems">The 3 Problems</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-contact-col">
+            <h4 class="footer-heading">Get in Touch</h4>
+            <p class="footer-contact-text">Questions about early access or research partnerships?</p>
+            <a href="mailto:contact@whogpt.org" class="footer-email-link">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M2.5 3.5h11a1 1 0 011 1v7a1 1 0 01-1 1h-11a1 1 0 01-1-1v-7a1 1 0 011-1z" stroke="currentColor" stroke-width="1.3"/>
+                <path d="M2.5 4.5l5.5 4 5.5-4" stroke="currentColor" stroke-width="1.3"/>
+              </svg>
+              <span>contact@whogpt.org</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p class="copyright-text">
+            &copy; 2026 WhoGPT Agents. All rights reserved.
+          </p>
+          <div class="legal-links">
+            <a href="./index.html" class="legal-link-btn" id="privacyBtn">Privacy Policy</a>
+            <span class="legal-separator">•</span>
+            <a href="./index.html" class="legal-link-btn" id="termsBtn">Terms of Service</a>
+          </div>
+        </div>
+      </div>
+    </footer>
   </div>
 
   <!-- ============================================================
@@ -1570,6 +1865,36 @@
           </div>
         </div>
 
+      </div>
+    </div>
+  </div>
+
+  <!-- Judge Search Limit Modal -->
+  <div class="judge-limit-modal-backdrop" id="judgeLimitModal" style="display:none;">
+    <div class="judge-limit-modal-box">
+      <div class="judge-modal-icon">⚖️</div>
+      <h3 class="judge-modal-title">Evaluation Search Limit Reached</h3>
+      <p class="judge-modal-desc">
+        You have completed your allocated <strong>5 test searches</strong> (15 candidate profiles evaluated).
+        This test limit protects live recruitment data API credits during the grant review period.
+      </p>
+      <div class="judge-modal-stats">
+        <div class="judge-stat-card">
+          <span class="judge-stat-val">5 / 5</span>
+          <span class="judge-stat-label">Searches Used</span>
+        </div>
+        <div class="judge-stat-card">
+          <span class="judge-stat-val">15</span>
+          <span class="judge-stat-label">Profiles Evaluated</span>
+        </div>
+      </div>
+      <div class="judge-modal-actions">
+        <a href="mailto:contact@whogpt.org?subject=WhoGPT%20Judge%20Evaluation%20Extension" class="btn-primary judge-modal-btn" style="background:#5776F8; color:#fff;">
+          Request Additional Quota
+        </a>
+        <button type="button" class="btn-secondary judge-modal-btn" id="judgeModalResetBtn">
+          Reset Counter (Tester Mode)
+        </button>
       </div>
     </div>
   </div>

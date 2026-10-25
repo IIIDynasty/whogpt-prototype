@@ -283,7 +283,39 @@ export function buildPdlSql(params, criteria = []) {
     industryClause = ` AND (${industryConditions.join(' OR ')})`;
   }
 
-  return `SELECT * FROM person WHERE ${locationClause}${titleClause}${industryClause};`;
+  // ── SERVER-SIDE CREDIT & QUALITY OPTIMIZATIONS ───────────────────
+  const serverFilters = [];
+
+  // 1. Inferred Years of Experience (Evaluated on PDL servers before billing)
+  if (params.minYearsExperience && typeof params.minYearsExperience === 'number' && params.minYearsExperience > 0) {
+    serverFilters.push(`inferred_years_experience >= ${params.minYearsExperience}`);
+  }
+
+  // 2. Active Employment Quality Gate (No ghost/empty profiles)
+  serverFilters.push(`job_title IS NOT NULL`);
+  serverFilters.push(`job_company_name IS NOT NULL`);
+
+  // 3. Verifiable Contactability Filter
+  serverFilters.push(`(linkedin_url IS NOT NULL OR linkedin_username IS NOT NULL)`);
+
+  // 4. Seniority Filtering
+  if (params.seniority) {
+    const sen = params.seniority.toLowerCase();
+    if (sen.includes('director')) {
+      serverFilters.push(`(job_title_levels = 'director' OR job_title_levels = 'vp' OR job_title_levels = 'cxo' OR job_title LIKE '%director%')`);
+    } else if (sen.includes('vp') || sen.includes('vice president')) {
+      serverFilters.push(`(job_title_levels = 'vp' OR job_title_levels = 'cxo' OR job_title LIKE '%vp%' OR job_title LIKE '%vice president%')`);
+    } else if (sen.includes('c-suite') || sen.includes('chief') || sen.includes('executive')) {
+      serverFilters.push(`(job_title_levels = 'cxo' OR job_title LIKE '%chief%' OR job_title LIKE '%officer%')`);
+    }
+  }
+
+  let serverFiltersClause = '';
+  if (serverFilters.length > 0) {
+    serverFiltersClause = ` AND ${serverFilters.join(' AND ')}`;
+  }
+
+  return `SELECT * FROM person WHERE ${locationClause}${titleClause}${industryClause}${serverFiltersClause};`;
 }
 
 /**
@@ -307,6 +339,9 @@ function fallbackRuleParser(prompt, criteria = []) {
   else if (/fmcg|sales|supply chain|logistics|consumer/i.test(lower)) industry = 'FMCG';
   else if (/telecom|telco|network|oss|bss|transmission/i.test(lower)) industry = 'Telecommunications';
 
+  const expMatch = lower.match(/(\d+)\+?\s*(?:years?|yrs?)(?:\s+of)?\s+exp/i) || lower.match(/(\d+)\+?\s*years?/i);
+  const minYearsExperience = expMatch ? parseInt(expMatch[1], 10) : null;
+
   let cleanRoleTitle = cleanPrompt
     .replace(/(in\s+[a-z\s]+state|in\s+[a-z\s]+nigeria|in\s+lagos|in\s+abuja|in\s+kano|in\s+nigeria|with\s+\d+\s+years?(\s+of)?\s+experience|with\s+\d+\+\s*yrs?\s+exp)/gi, '')
     .trim();
@@ -321,8 +356,9 @@ function fallbackRuleParser(prompt, criteria = []) {
     mandatoryKeywords: cleanRoleTitle.split(' ').filter(w => w.length > 3),
     roleSynonyms: [cleanRoleTitle],
     skills: [],
+    minYearsExperience,
     industry,
-    seniority: /head|director|vp|chief|lead|senior/i.test(lower) ? 'Senior' : 'Senior',
+    seniority: /head|director|vp|chief|lead|senior/i.test(lower) ? 'Senior' : null,
     targetLocation,
     parsedCriteria: criteria.map(c => ({
       label: c,

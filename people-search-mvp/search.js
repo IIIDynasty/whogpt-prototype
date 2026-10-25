@@ -83,6 +83,91 @@ document.addEventListener('DOMContentLoaded', () => {
   // Example chips on idle state
   const studioExampleChips = document.querySelectorAll('.studio-chip');
 
+  // ── Judge Evaluation Quota Elements & Logic ─────────────────────
+  const judgeRemainingCount   = document.getElementById('judgeRemainingCount');
+  const judgeQuotaDot         = document.getElementById('judgeQuotaDot');
+  const judgeQuotaPill        = document.getElementById('judgeQuotaPill');
+  const judgeLimitModal       = document.getElementById('judgeLimitModal');
+  const judgeModalResetBtn    = document.getElementById('judgeModalResetBtn');
+  const MAX_JUDGE_SEARCHES    = 5;
+
+  const getJudgeSearchCount = () => {
+    return parseInt(localStorage.getItem('whogpt_judge_searches') || '0', 10);
+  };
+
+  const updateJudgeQuotaDisplay = () => {
+    const used = getJudgeSearchCount();
+    const remaining = Math.max(0, MAX_JUDGE_SEARCHES - used);
+    if (judgeRemainingCount) judgeRemainingCount.textContent = remaining;
+
+    if (judgeQuotaDot) {
+      judgeQuotaDot.classList.remove('warning', 'danger');
+      if (remaining === 0) {
+        judgeQuotaDot.classList.add('danger');
+      } else if (remaining <= 2) {
+        judgeQuotaDot.classList.add('warning');
+      }
+    }
+    return remaining;
+  };
+
+  const showJudgeLimitModal = () => {
+    if (judgeLimitModal) {
+      judgeLimitModal.style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+    }
+  };
+
+  const hideJudgeLimitModal = () => {
+    if (judgeLimitModal) {
+      judgeLimitModal.style.display = 'none';
+      document.body.style.overflow = '';
+    }
+  };
+
+  const resetJudgeQuota = () => {
+    localStorage.setItem('whogpt_judge_searches', '0');
+    updateJudgeQuotaDisplay();
+    hideJudgeLimitModal();
+  };
+
+  if (judgeModalResetBtn) {
+    judgeModalResetBtn.addEventListener('click', resetJudgeQuota);
+  }
+
+  if (judgeQuotaPill) {
+    let clickCount = 0;
+    let clickTimer = null;
+    judgeQuotaPill.addEventListener('click', () => {
+      clickCount++;
+      clearTimeout(clickTimer);
+      if (clickCount >= 3) {
+        resetJudgeQuota();
+        alert('Tester Mode: Judge search quota reset back to 5 remaining.');
+        clickCount = 0;
+      } else {
+        clickTimer = setTimeout(() => { clickCount = 0; }, 600);
+      }
+    });
+  }
+
+  // Admin / Tester Keyboard Shortcut (Ctrl + Shift + U) to reset anytime
+  document.addEventListener('keydown', (e) => {
+    if (e.ctrlKey && e.shiftKey && (e.key === 'U' || e.key === 'u')) {
+      resetJudgeQuota();
+      alert('Tester Shortcut: Judge search quota reset back to 5 remaining.');
+    }
+  });
+
+  if (judgeLimitModal) {
+    judgeLimitModal.addEventListener('click', (e) => {
+      if (e.target === judgeLimitModal) hideJudgeLimitModal();
+    });
+  }
+
+  // Initialize display on load
+  updateJudgeQuotaDisplay();
+
   // ── UI State Helpers ──────────────────────────────────────────
   const showState = (stateName) => {
     studioIdleState.style.display   = stateName === 'idle'    ? 'flex' : 'none';
@@ -200,6 +285,13 @@ document.addEventListener('DOMContentLoaded', () => {
     const cleanPrompt = (prompt || '').trim();
     if (!cleanPrompt) return;
 
+    // Check judge search quota (max 5 searches)
+    const currentUsed = getJudgeSearchCount();
+    if (currentUsed >= MAX_JUDGE_SEARCHES) {
+      showJudgeLimitModal();
+      return;
+    }
+
     // Update URL without reloading (for shareable links)
     const url = new URL(window.location);
     url.searchParams.set('q', cleanPrompt);
@@ -232,6 +324,10 @@ document.addEventListener('DOMContentLoaded', () => {
       const data = await response.json();
       currentCandidates = data.candidates || [];
       currentStructuredParams = data.structuredParams || {};
+
+      // Increment judge search counter upon successful response
+      localStorage.setItem('whogpt_judge_searches', (currentUsed + 1).toString());
+      updateJudgeQuotaDisplay();
 
       // Update header
       studioResultsTitle.textContent = `${currentCandidates.length} Right-Fit Candidate${currentCandidates.length !== 1 ? 's' : ''} Found`;

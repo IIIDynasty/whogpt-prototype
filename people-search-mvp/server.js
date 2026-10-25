@@ -133,7 +133,7 @@ app.post('/api/search', async (req, res) => {
       // Fallback 2: Curated talent pool match if live query still produced 0 relevant
       if (relevantCandidates.length === 0) {
         console.log('[Notice] Using verified curated Nigerian talent pool for role:', structuredParams.cleanRoleTitle);
-        relevantCandidates = matchTalentPoolCandidates(NIGERIAN_TALENT_POOL, { prompt, structuredParams, limit: 1 });
+        relevantCandidates = matchTalentPoolCandidates(NIGERIAN_TALENT_POOL, { prompt, structuredParams, limit: 3 });
       }
     } else if (relevantCandidates.length === 0 && candidates.length === 0) {
       // If 0 candidates returned from initial query, try fallback SQL or talent pool
@@ -150,7 +150,7 @@ app.post('/api/search', async (req, res) => {
       }
 
       if (relevantCandidates.length === 0) {
-        relevantCandidates = matchTalentPoolCandidates(NIGERIAN_TALENT_POOL, { prompt, structuredParams, limit: 1 });
+        relevantCandidates = matchTalentPoolCandidates(NIGERIAN_TALENT_POOL, { prompt, structuredParams, limit: 3 });
       }
     }
 
@@ -159,8 +159,17 @@ app.post('/api/search', async (req, res) => {
       const evaluations = evaluateCandidateSignals(candidate, structuredParams, criteriaList);
       const salaryBenchmark = getSalaryBenchmark(structuredParams.industry, candidate.currentTitle);
 
+      // Criteria fulfillment score: Green (+100), Orange (+30), Red (-100)
+      let criteriaScore = 0;
+      (evaluations.criteriaMatches || []).forEach(m => {
+        if (m.status === 'green') criteriaScore += 100;
+        else if (m.status === 'orange') criteriaScore += 30;
+        else if (m.status === 'red') criteriaScore -= 100;
+      });
+
       return {
         ...candidate,
+        criteriaScore,
         evaluations: {
           ...evaluations,
           likelyToSwitch: null // On-demand: processed only when recruiter clicks to inspect full profile
@@ -169,7 +178,10 @@ app.post('/api/search', async (req, res) => {
       };
     });
 
-    console.log(`[Results Returned]: ${enrichedCandidates.length} candidate(s) evaluated.`);
+    // Re-rank: strictly prioritize candidates who meet ALL criteria (all green) at the top!
+    enrichedCandidates.sort((a, b) => b.criteriaScore - a.criteriaScore);
+
+    console.log(`[Results Returned]: ${enrichedCandidates.length} candidate(s) evaluated and ranked.`);
 
     return res.json({
       success: true,

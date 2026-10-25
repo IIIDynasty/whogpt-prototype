@@ -87,7 +87,7 @@ export async function onRequestPost(context) {
       }
 
       if (relevantCandidates.length === 0) {
-        relevantCandidates = matchTalentPoolCandidates(NIGERIAN_TALENT_POOL, { prompt, structuredParams, limit: 1 });
+        relevantCandidates = matchTalentPoolCandidates(NIGERIAN_TALENT_POOL, { prompt, structuredParams, limit: 3 });
       }
     } else if (relevantCandidates.length === 0 && candidates.length === 0) {
       if (structuredParams.cleanRoleTitle) {
@@ -103,7 +103,7 @@ export async function onRequestPost(context) {
       }
 
       if (relevantCandidates.length === 0) {
-        relevantCandidates = matchTalentPoolCandidates(NIGERIAN_TALENT_POOL, { prompt, structuredParams, limit: 1 });
+        relevantCandidates = matchTalentPoolCandidates(NIGERIAN_TALENT_POOL, { prompt, structuredParams, limit: 3 });
       }
     }
 
@@ -112,8 +112,17 @@ export async function onRequestPost(context) {
       const evaluations = evaluateCandidateSignals(candidate, structuredParams, criteriaList);
       const salaryBenchmark = getSalaryBenchmark(structuredParams.industry, candidate.currentTitle);
 
+      // Criteria fulfillment score: Green (+100), Orange (+30), Red (-100)
+      let criteriaScore = 0;
+      (evaluations.criteriaMatches || []).forEach(m => {
+        if (m.status === 'green') criteriaScore += 100;
+        else if (m.status === 'orange') criteriaScore += 30;
+        else if (m.status === 'red') criteriaScore -= 100;
+      });
+
       return {
         ...candidate,
+        criteriaScore,
         evaluations: {
           ...evaluations,
           likelyToSwitch: null
@@ -121,6 +130,9 @@ export async function onRequestPost(context) {
         salaryBenchmark
       };
     });
+
+    // Re-rank: strictly prioritize candidates who meet ALL criteria (all green) at the top!
+    enrichedCandidates.sort((a, b) => b.criteriaScore - a.criteriaScore);
 
     return new Response(JSON.stringify({
       success: true,
