@@ -81,9 +81,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const drawerQuickPhoneBtn       = document.getElementById('drawerQuickPhoneBtn');
 
   // Example chips on idle state
-  const studioExampleChips = document.querySelectorAll('.studio-chip');
-
-  // ── Judge Evaluation Quota Elements & Logic ─────────────────────
+  // ── Search Quota Elements & Logic ─────────────────────
   const judgeRemainingCount   = document.getElementById('judgeRemainingCount');
   const judgeQuotaDot         = document.getElementById('judgeQuotaDot');
   const judgeQuotaPill        = document.getElementById('judgeQuotaPill');
@@ -143,7 +141,7 @@ document.addEventListener('DOMContentLoaded', () => {
       clearTimeout(clickTimer);
       if (clickCount >= 3) {
         resetJudgeQuota();
-        alert('Tester Mode: Judge search quota reset back to 5 remaining.');
+        alert('Tester Mode: Search quota reset back to 5 remaining.');
         clickCount = 0;
       } else {
         clickTimer = setTimeout(() => { clickCount = 0; }, 600);
@@ -155,7 +153,7 @@ document.addEventListener('DOMContentLoaded', () => {
   document.addEventListener('keydown', (e) => {
     if (e.ctrlKey && e.shiftKey && (e.key === 'U' || e.key === 'u')) {
       resetJudgeQuota();
-      alert('Tester Shortcut: Judge search quota reset back to 5 remaining.');
+      alert('Tester Shortcut: Search quota reset back to 5 remaining.');
     }
   });
 
@@ -167,6 +165,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Initialize display on load
   updateJudgeQuotaDisplay();
+
 
   // ── UI State Helpers ──────────────────────────────────────────
   const showState = (stateName) => {
@@ -285,12 +284,13 @@ document.addEventListener('DOMContentLoaded', () => {
     const cleanPrompt = (prompt || '').trim();
     if (!cleanPrompt) return;
 
-    // Check judge search quota (max 5 searches)
+    // Check search quota (max 5 searches)
     const currentUsed = getJudgeSearchCount();
     if (currentUsed >= MAX_JUDGE_SEARCHES) {
       showJudgeLimitModal();
       return;
     }
+
 
     // Update URL without reloading (for shareable links)
     const url = new URL(window.location);
@@ -323,9 +323,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const data = await response.json();
       currentCandidates = data.candidates || [];
-      currentStructuredParams = data.structuredParams || {};
-
-      // Increment judge search counter upon successful response
+      // Increment search counter upon successful response
       localStorage.setItem('whogpt_judge_searches', (currentUsed + 1).toString());
       updateJudgeQuotaDisplay();
 
