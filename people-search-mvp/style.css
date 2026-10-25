@@ -3158,14 +3158,16 @@ body.render-dark-theme {
   color: #FFFFFF;
   position: relative;
   z-index: 1;
-  padding-top: 3.5rem !important;
-  padding-bottom: 4.5rem !important;
+  padding-top: 3rem !important;
+  padding-bottom: 3.5rem !important;
   border-bottom: none !important;
 }
 
 /* Horizontal section divider lines that touch the outer vertical framing lines exactly without crossing out of bounds */
 .render-dark-theme .demo-section::after,
 .render-dark-theme .statistics-section::after,
+.render-dark-theme .features-showcase-section::after,
+.render-dark-theme .testimonials-section::after,
 .render-dark-theme .problems-section::after {
   content: '';
   position: absolute;
@@ -3420,24 +3422,9 @@ body.render-dark-theme {
   color: #FFFFFF !important;
   position: relative;
   z-index: 1;
-  padding-top: 3.5rem !important;
-  padding-bottom: 4.5rem !important;
+  padding-top: 3rem !important;
+  padding-bottom: 3.5rem !important;
   border-bottom: none !important;
-}
-
-/* Strictly bounded horizontal divider line touching the outer vertical framing lines */
-.render-dark-theme .testimonials-section::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: calc(100% - 4rem);
-  max-width: 1200px;
-  height: 1px;
-  background-color: rgba(255, 255, 255, 0.12);
-  pointer-events: none;
-  z-index: 2;
 }
 
 .render-dark-theme .testimonials-intro-heading {
@@ -4093,18 +4080,19 @@ body.render-dark-theme {
    ========================================================================== */
 
 /* Section wrapper */
+.render-dark-theme .features-showcase-section,
 .features-showcase-section {
-  padding: 4.5rem 0 5rem;
+  padding: 3rem 0 3.5rem !important;
   position: relative;
 }
 
 /* 1: Simple Features heading matching statistics section */
 .render-dark-theme .features-showcase-header {
-  margin-bottom: 2.25rem;
+  margin: 0 auto 2.25rem auto !important;
 }
 
 .render-dark-theme .features-section-heading {
-  margin-bottom: 0 !important;
+  margin: 0 auto !important;
 }
 
 /* 2: Tab Navigation: Centered, sharp edges, edge-to-edge filled active state */
@@ -4723,15 +4711,6 @@ body.render-dark-theme {
   background: rgba(255, 255, 255, 0.05);
 }
 
-/* Horizontal Line Signifying the End of Feature Section */
-.features-section-end-line {
-  width: calc(100% - 4rem);
-  max-width: 1200px;
-  margin: 4.5rem auto 0 auto;
-  height: 1px;
-  background-color: rgba(255, 255, 255, 0.12);
-}
-
 /* Responsive */
 @media (max-width: 900px) {
   .features-showcase-box {
@@ -4751,11 +4730,6 @@ body.render-dark-theme {
 
   .feature-side-b {
     padding: 2.25rem 1.5rem;
-  }
-
-  .features-section-end-line {
-    width: calc(100% - 2rem);
-    margin-top: 3rem;
   }
 }
 
