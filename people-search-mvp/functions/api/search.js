@@ -34,6 +34,7 @@ function isCandidateRoleRelevant(candidate, targetRole, roleSynonyms = []) {
   return false;
 }
 
+// Cloudflare Pages API search handler - live candidate search
 export async function onRequestPost(context) {
   const { request, env } = context;
 
