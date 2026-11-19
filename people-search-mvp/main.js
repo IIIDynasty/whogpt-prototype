@@ -100,13 +100,13 @@ document.addEventListener('DOMContentLoaded', () => {
   // --- Navigate to Sourcing Studio with query and criteria ---
   const goToSearch = (query) => {
     const q = (query || '').trim();
-    if (!q) {
-      openWaitlistWithQuery();
-      return;
-    }
     const critParam = heroActiveCriteriaList.length > 0 
       ? `&criteria=${encodeURIComponent(JSON.stringify(heroActiveCriteriaList))}` 
       : '';
+    if (!q) {
+      window.location.href = `/search.html${critParam ? '?' + critParam.slice(1) : ''}`;
+      return;
+    }
     window.location.href = `/search.html?q=${encodeURIComponent(q)}${critParam}`;
   };
 
